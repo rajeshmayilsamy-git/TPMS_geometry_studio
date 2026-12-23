@@ -1,0 +1,9 @@
+# packed program and zips: attach them to a Release, not to the repository
+program/
+build/
+dist/
+*.zip
+__pycache__/
+*.pyc
+env/
+.venv/

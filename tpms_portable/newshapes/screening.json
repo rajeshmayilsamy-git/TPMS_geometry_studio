@@ -1,0 +1,812 @@
+{
+ "A01": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.44647738123203723,
+   "network": 0.8106369928612432
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.876
+ },
+ "A02": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.4379406850840512,
+   "network": 0.8565945573325305
+  },
+  "similar_to": "iwp",
+  "similarity": 0.876
+ },
+ "A03": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.45537739035492064,
+   "network": 0.9265631083890367
+  },
+  "similar_to": "neovius",
+  "similarity": 0.771
+ },
+ "A04": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.5224976178230977,
+   "network": 0.9771168837524185
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.819
+ },
+ "A05": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.2675272426322104,
+   "network": 0.6681851419461955
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.857
+ },
+ "A06": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.46486837361187605,
+   "network": 0.9361766951977041
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.912
+ },
+ "A07": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3764638224464845,
+   "network": 0.7803645956588598
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.894
+ },
+ "A08": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.4360128816018065,
+   "network": 0.8952305037329349
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.857
+ },
+ "A09": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.6059191625548344,
+   "network": 1.2015704920543842
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.882
+ },
+ "A10": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.46129391762413163,
+   "network": 1.0120786086514422
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.793
+ },
+ "B01": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.4169705545890387,
+   "network": 0.8307250878803529
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.519
+ },
+ "B02": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3592823676310479,
+   "network": 0.7423376449505291
+  },
+  "similar_to": "diamond",
+  "similarity": 0.593
+ },
+ "B03": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.36371997146867563,
+   "network": 0.7365284016188837
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.533
+ },
+ "B04": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.2568670637955101,
+   "network": 0.5836330346114341
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.623
+ },
+ "B05": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.35612110501406496,
+   "network": 0.717789412978194
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.533
+ },
+ "B06": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.38998584429724703,
+   "network": 0.8192846763523738
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.521
+ },
+ "B07": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.19538281059222912,
+   "network": 0.021399319961941
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.617
+ },
+ "B08": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.41139814407156633,
+   "network": 0.8150907159209066
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.523
+ },
+ "B09": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3980058814328155,
+   "network": 0.8025565367638265
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.526
+ },
+ "B10": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.4352295983482124,
+   "network": 0.628193427160788
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.83
+ },
+ "C01": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.30060785625402475,
+   "network": 0.5982470131907923
+  },
+  "similar_to": "iwp",
+  "similarity": 0.0
+ },
+ "C02": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3933110775890239,
+   "network": 0.7537895268977689
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.333
+ },
+ "C03": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.13714211660400888,
+   "network": 0.33435469476602786
+  },
+  "similar_to": "iwp",
+  "similarity": 0.445
+ },
+ "C04": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3020033446183724,
+   "network": 0.5871427875646673
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.77
+ },
+ "C05": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.23467725375806625,
+   "network": 0.45578433895795106
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.531
+ },
+ "C06": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.8676334497191445,
+   "network": 1.6776930672323387
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.586
+ },
+ "C07": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.4812579309211128,
+   "network": 0.9461246169014019
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.582
+ },
+ "C08": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.48098074522062073,
+   "network": 0.9466073262940239
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.779
+ },
+ "C09": {
+  "ok": {
+   "sheet": true,
+   "network": false
+  },
+  "problems": {
+   "sheet": [],
+   "network": [
+    "solid in 16 pieces (largest 50.0%)"
+   ]
+  },
+  "level": {
+   "sheet": 0.3202441797811512,
+   "network": 0.6815808306072912
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.368
+ },
+ "C10": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3513445502067025,
+   "network": 0.7621720027240981
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.412
+ },
+ "D01": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3843782971244911,
+   "network": 0.764041587008776
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.84
+ },
+ "D02": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.43662412992793775,
+   "network": 0.8723131710866836
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.898
+ },
+ "D03": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.47250741832252363,
+   "network": 0.9597651410659489
+  },
+  "similar_to": "iwp",
+  "similarity": 0.814
+ },
+ "D04": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3072554794410847,
+   "network": 0.6062643710847786
+  },
+  "similar_to": "diamond",
+  "similarity": 0.896
+ },
+ "D05": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.30986289084064345,
+   "network": 0.6040206025543171
+  },
+  "similar_to": "diamond",
+  "similarity": 0.72
+ },
+ "D06": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.4377105742092965,
+   "network": 0.8767052079821556
+  },
+  "similar_to": "schwarz_p",
+  "similarity": 0.553
+ },
+ "D07": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3884716100030123,
+   "network": 0.768545726474688
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.223
+ },
+ "D08": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.465542810816014,
+   "network": 0.9651415318849575
+  },
+  "similar_to": "iwp",
+  "similarity": 0.652
+ },
+ "D09": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.27502706761799656,
+   "network": 0.587645688690061
+  },
+  "similar_to": "diamond",
+  "similarity": 0.203
+ },
+ "D10": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.23238246966921974,
+   "network": 0.4802346590012304
+  },
+  "similar_to": "neovius",
+  "similarity": 0.164
+ },
+ "E01": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.43390559396680844,
+   "network": 1.2623917512453644
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.614
+ },
+ "E02": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.3529085837890505,
+   "network": 0.340274170321374
+  },
+  "similar_to": "diamond",
+  "similarity": 0.848
+ },
+ "E03": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.33472212167000415,
+   "network": 0.28754028589621744
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.798
+ },
+ "E04": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.21873097043148,
+   "network": 0.5792492461530478
+  },
+  "similar_to": "lidinoid",
+  "similarity": 0.577
+ },
+ "E05": {
+  "ok": {
+   "sheet": true,
+   "network": false
+  },
+  "problems": {
+   "sheet": [],
+   "network": [
+    "solid in 4 pieces (largest 49.2%)"
+   ]
+  },
+  "level": {
+   "sheet": 0.4915776536466253,
+   "network": 1.3106846685378122
+  },
+  "similar_to": "lidinoid",
+  "similarity": 0.777
+ },
+ "E06": {
+  "ok": {
+   "sheet": true,
+   "network": false
+  },
+  "problems": {
+   "sheet": [],
+   "network": [
+    "solid in 20 pieces (largest 7.4%)"
+   ]
+  },
+  "level": {
+   "sheet": 0.39561685500319443,
+   "network": 1.0514291959210038
+  },
+  "similar_to": "lidinoid",
+  "similarity": 0.634
+ },
+ "E07": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.4425477925665946,
+   "network": 1.293476941806223
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.773
+ },
+ "E08": {
+  "ok": {
+   "sheet": false,
+   "network": true
+  },
+  "problems": {
+   "sheet": [
+    "solid in 1770 pieces (largest 59.8%)"
+   ],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.10048508278339456,
+   "network": 0.08926380499361582
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.519
+ },
+ "E09": {
+  "ok": {
+   "sheet": true,
+   "network": false
+  },
+  "problems": {
+   "sheet": [],
+   "network": [
+    "solid in 6 pieces (largest 50.0%)"
+   ]
+  },
+  "level": {
+   "sheet": 0.24573949293340802,
+   "network": 0.9838715678858608
+  },
+  "similar_to": "gyroid",
+  "similarity": 0.637
+ },
+ "E10": {
+  "ok": {
+   "sheet": true,
+   "network": true
+  },
+  "problems": {
+   "sheet": [],
+   "network": []
+  },
+  "level": {
+   "sheet": 0.5136689580641458,
+   "network": 0.9632397054075024
+  },
+  "similar_to": "diamond",
+  "similarity": 0.921
+ }
+}

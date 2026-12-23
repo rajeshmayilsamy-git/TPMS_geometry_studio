@@ -1,0 +1,440 @@
+{
+ "A01_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A01_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "A02_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": [
+   "clean CAD is slow (11 min for the test tube)"
+  ]
+ },
+ "A02_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "A04_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A04_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A05_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": [
+   "1 % of the open space is closed off (no flow reaches it, powder stays inside when printed)"
+  ]
+ },
+ "A05_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": [
+   "lattice is 3 separate solids"
+  ]
+ },
+ "A06_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A06_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A07_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "A07_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "A08_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A08_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A09_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A09_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "A10_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "A10_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "B01_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B01_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "B02_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B02_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B03_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B03_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B04_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B04_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B08_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B08_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B09_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B09_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B10_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "B10_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "C02_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": [
+   "clean CAD is slow (13 min for the test tube)"
+  ]
+ },
+ "C02_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "C04_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "C04_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "C05_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "C05_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "C06_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "C06_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "C07_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "C07_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "C08_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "C08_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "C09_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": [
+   "1 % of the open space is closed off (no flow reaches it, powder stays inside when printed)"
+  ]
+ },
+ "C09_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": [
+   "lattice is 5 separate solids"
+  ]
+ },
+ "D01_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D01_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D02_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D02_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D03_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D03_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D04_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D04_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D05_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D05_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D06_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D06_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D07_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D07_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "D08_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "D08_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "D09_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "D09_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "D10_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "D10_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E01_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E01_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E02_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E02_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E03_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E03_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E04_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": [
+   "2 % of the open space is closed off (no flow reaches it, powder stays inside when printed)"
+  ]
+ },
+ "E04_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E05_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E05_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": [
+   "lattice is 2 separate solids"
+  ]
+ },
+ "E06_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E06_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E07_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "E07_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E09_sheet": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E09_network": {
+  "cad": false,
+  "mesh": true,
+  "notes": []
+ },
+ "E10_sheet": {
+  "cad": true,
+  "mesh": true,
+  "notes": []
+ },
+ "E10_network": {
+  "cad": true,
+  "mesh": true,
+  "notes": [
+   "26 closed fluid pockets (no flow reaches them; trapped powder when printed)"
+  ]
+ }
+}
