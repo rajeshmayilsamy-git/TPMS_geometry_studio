@@ -39,8 +39,14 @@ Windows may show "Windows protected your PC" the first time, because the program
   for the patches: you get the STL, but no STEP. The window says "STL only" when you pick such a form.
 - 17 shapes gave no STEP in either form and are marked "(STL only)" in the list: A07, B02, B03, B04, B08, B09, B10,
   C07, D08, D09, D10, E01, E02, E03, E04, E06, E09.
-- The porosity of a new shape is set over its whole design block, so in a tube it is usually about 1 point off, and up
-  to 4. The results show the real value.
+- **Good flow:** 9 shapes are marked "(good flow)" in the list: C05, C06, C09, D03, D09, D10, E04, E06 and E07. All 42
+  networks were solved in Fluent (tube 20 mm, cell 10 mm, 75 %, water at 0.5 and 5 mm/s, laminar). These 9 beat both
+  the gyroid and the diamond network by more than 10 % in permeability x (area per volume)^2, so less pressure drop
+  for the same area. Mixing, heat transfer, other tube sizes and the sheet form were not compared (only A08 sheet was
+  solved, it did not beat the gyroid sheet). The score favours shapes with straight open holes, and D09 and D10 have one
+  wide channel of about 10 mm, so check them for your own size.
+- The porosity is solved for the real tube or duct, also where the wall cuts the cells: 74.0 to 75.8 % for 75 % asked, in 92
+  cases. The results show the real value.
 - The program warns when walls are too thin for the triangle size, and when part of the open space is closed off.
 - CAD time grows faster than the size: about 30 s for a 20 x 20 mm tube with 10 mm cells, several minutes for
   larger ones or for the more complex new shapes.

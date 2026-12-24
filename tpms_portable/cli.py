@@ -8,7 +8,7 @@ import json
 import sys
 import time
 
-from .core import LATTICE_TYPES, SHAPES, Project, solve_level_for_porosity
+from .core import LATTICE_TYPES, SHAPES, Project, level_in_region
 from .edition import GEOMETRY_ONLY
 from .session import Session
 
@@ -57,7 +57,7 @@ def main(argv=None):
     for item in n.set:
         set_value(p, item)
     if n.porosity:
-        p.tpms.level = solve_level_for_porosity(p.tpms.kind, p.tpms.form, n.porosity, fillet=p.tpms.fillet)
+        p.tpms.level = level_in_region(p, n.porosity)
     s = Session(p, n.out, log=lambda m: print(m, flush=True))
     t0 = time.time()
     try:

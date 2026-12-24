@@ -2,6 +2,9 @@
 
 geometry -> (clean CAD) -> surface mesh (fast | cad | fluent) -> volume mesh (Gmsh | Fluent Meshing)
 """
+import copy
+import gc
+import glob
 import json
 import os
 import shutil
@@ -27,6 +30,25 @@ MESH_TYPES = {"tet": "Gmsh: tetrahedra",
 # Fluent tets + prisms are left out on purpose: minimum orthogonal quality 0.001 in three tests, where the
 # lattice meets the wall. Poly gave 0.03 to 0.11, so it is the better choice whenever Fluent is there.
 FM_FILL = {"fm-poly": "poly", "fm-polyhex": "poly-hexcore"}
+# Prism layers can be crushed flat in the thin wedge where the lattice meets the wall (quality 0), and Fluent's own
+# repair does not help (tested). Then the mesh is made again: (triangle size factor, most prism layers), in this order.
+# Tested on 42 network shapes at 0.3 mm and 3 layers: 30 work at once, 9 with finer triangles, 3 with fewer layers.
+FM_RETRY = ((0.9, None), (1.0, 1), (0.9, 1), (0.8, 1), (0.9, 0))
+
+
+def fm_good(check):
+    """True when a Fluent mesh is fit to solve."""
+    return not (check["failed"] or check["left_handed"] or (check["min_oq"] is not None and check["min_oq"] < 0.01))
+
+
+def drop_old_reads():
+    """Remove the copies that _load_case could not delete earlier because the file was still open."""
+    for d in glob.glob(os.path.join(tempfile.gettempdir(), "tpms_cas_*")):
+        try:
+            if time.time() - os.path.getmtime(d) > 60:
+                shutil.rmtree(d, ignore_errors=True)
+        except OSError:
+            pass
 
 
 def default_folder():
@@ -48,6 +70,13 @@ class Session:
     def clear(self):
         self.geo = self.cad = self.surface = self.vol = None
         self.surface_info, self.vol_stats = {}, {}
+        self.fm_used = self._before = None
+
+    def _undo_retry(self):
+        """Back to the surface of the user's own settings, if a Fluent retry replaced it by a finer one."""
+        if self._before:
+            self.geo, self.surface, self.surface_info = self._before
+        self.fm_used = self._before = None
 
     def sub(self, name):
         d = os.path.join(self.folder, name)
@@ -95,6 +124,7 @@ class Session:
             raise RuntimeError("Build the geometry first.")
         sp = self.p.surface
         self.vol = None
+        self._undo_retry()
         if sp.method == "fast":
             self.surface = self.geo.fluid
         elif sp.method == "cad":
@@ -177,6 +207,7 @@ class Session:
         if self.surface is None:
             raise RuntimeError("Build the geometry first.")
         t0 = time.time()
+        self._undo_retry()
         mt = self.p.volume.mesh_type
         if mt == "tet":
             progress(0.1, "Gmsh: tetrahedra")
@@ -187,12 +218,72 @@ class Session:
             self.vol = dict(kind="tet", nodes=d["nodes"], cells=d["tets"], bfaces=d["btri"], bzone=d["bzone"],
                             names=np.array(m.names), quality=d["quality"])
         elif mt in FM_FILL:
-            self._fluent_volume(FM_FILL[mt], progress)
+            self._fluent_retry(FM_FILL[mt], progress)
         else:
             raise ValueError(f"unknown mesh type {mt}")
         self.vol_stats = self._stats(time.time() - t0)
         self.log(f"[volume] {self.vol_stats['summary']}")
         return self.vol
+
+    def _fluent_retry(self, fill, progress):
+        """Fluent mesh with the user's settings. If it is not fit to solve, try finer triangles and fewer prism layers.
+        The settings themselves stay as they are; self.fm_used says what was used."""
+        self.fluent()                                 # a missing Fluent is not a reason to retry
+        h, layers = self.p.mesh.h, self.p.fluent.fm_layers
+        tries = [(1.0, layers)]
+        for f, most in FM_RETRY:
+            t = (f, layers if most is None else min(layers, most))
+            # finer triangles only for the fast surface: the other two have their own triangle size
+            if t not in tries and (f == 1.0 or self.surface_info.get("method") == "fast"):
+                tries.append(t)
+        user = (self.geo, self.surface, self.surface_info)
+        best, error, made = None, None, {1.0: user}
+        for n, (f, nl) in enumerate(tries):
+            what = f"triangles {h * f:.3g} mm, {nl} prism layer{'' if nl == 1 else 's'}"
+            head = f"try {n + 1} of {len(tries)}: " if n else ""
+            if n:
+                self.log(f"[volume] The mesh was not fit to solve. Try {n + 1} of {len(tries)}: {what}")
+            try:
+                if f not in made:
+                    p = copy.deepcopy(self.p)
+                    p.mesh.h = h * f
+                    geo = build_geometry(p, log=self.log)
+                    self.geo, self.surface = geo, geo.fluid
+                    self._surface_info("fast")
+                    made[f] = (self.geo, self.surface, self.surface_info)
+                self.geo, self.surface, self.surface_info = made[f]
+                self.fm_used = dict(triangle_size_mm=h * f, prism_layers=nl, tries=n + 1, asked_size_mm=h,
+                                    asked_layers=layers)
+                if n and getattr(self, "stopped", False):     # Stop pressed while the surface was being built
+                    raise RuntimeError("Stopped.")
+                self._fluent_volume(fill, lambda x, m="", head=head: progress(x, head + m))
+            except (RuntimeError, ValueError, MemoryError) as e:
+                if getattr(self, "stopped", False) or str(e) == fio.LICENSE_HELP:
+                    self.vol = None
+                    self.geo, self.surface, self.surface_info = user
+                    self.fm_used = None
+                    raise
+                self.log(f"[volume] {e}")
+                error = error or e
+                continue
+            c = self.vol["check"]
+            score = (fm_good(c), not c["failed"], c["min_oq"] or 0.0)
+            if best is None or score > best[0]:
+                keep = os.path.join(self.folder, "fluent_volume", "best.cas.h5")
+                shutil.copy2(self.vol["case"], keep)
+                best = (score, self.vol, made[f], self.fm_used, keep)
+            if score[0]:
+                break
+        if best is None:
+            self.vol = None
+            self.geo, self.surface, self.surface_info = user
+            self.fm_used = None
+            raise error
+        _, self.vol, (self.geo, self.surface, self.surface_info), self.fm_used, keep = best
+        os.replace(keep, self.vol["case"])
+        self._before = user if self.geo is not user[0] else None
+        self.fm_used["good"] = best[0][0]
+        self.fm_used["tries"] = n + 1
 
     def _fluent_volume(self, fill, progress):
         exe = self.fluent()
@@ -225,6 +316,7 @@ class Session:
 
     def _load_case(self, case, lines, fill):
         import pyvista as pv
+        drop_old_reads()
         tmpd = tempfile.mkdtemp(prefix="tpms_cas_")
         tmp = os.path.join(tmpd, f"read_{int(time.time() * 1000)}.cas.h5")      # HDF5 caches by file name
         shutil.copy2(case, tmp)
@@ -232,6 +324,8 @@ class Session:
         grid = mb.combine() if isinstance(mb, pv.MultiBlock) else mb
         if not isinstance(grid, pv.UnstructuredGrid):
             grid = pv.UnstructuredGrid(grid)
+        del mb
+        gc.collect()                                  # else the reader keeps the file open and it stays in the temp folder
         shutil.rmtree(tmpd, ignore_errors=True)
         if self.p.fluent.units == "m":
             grid.points = np.asarray(grid.points) * 1000.0
@@ -269,9 +363,23 @@ class Session:
                       left_handed_faces=c["left_handed"], check_failed=c["failed"], volume_error_pct=err)
             st["summary"] = (f"{v['grid'].n_cells:,} cells ({', '.join(f'{n} {k}' for k, n in by.items())}), min "
                              f"orthogonal quality {c['min_oq']}" + (f", volume {err:+.3f} %" if err is not None else ""))
-            if c["failed"] or c["left_handed"] or (c["min_oq"] is not None and c["min_oq"] < 0.01):
+            u = self.fm_used
+            if u:
+                st["used"] = u
+                if u["tries"] > 1 and u["good"]:
+                    st["note"] = (f"your settings ({u['asked_size_mm']:.3g} mm triangles, {u['asked_layers']} prism layers) "
+                                  f"gave a mesh that is not fit to solve. This mesh has {u['triangle_size_mm']:.3g} mm "
+                                  f"triangles and {u['prism_layers']} prism layer(s) (try {u['tries']}).")
+                    if u["prism_layers"] < u["asked_layers"]:
+                        st["note"] += (" With fewer layers the flow near the walls is less exact: be careful with heat "
+                                       "transfer or fast flow.")
+                    self.log("[volume] Note: " + st["note"])
+            if not fm_good(c):
                 st["warning"] = ("This mesh is not fit to solve (failed check or orthogonal quality below 0.01). "
                                  "Use a finer surface or fewer prism layers.")
+                if u and u["tries"] > 1:
+                    st["warning"] = (f"None of {u['tries']} tries gave a mesh that is fit to solve; this is the best one. "
+                                     "Use the Gmsh mesh, or another porosity or cell size.")
                 self.log("[warn] " + st["warning"])
         st["time_s"] = float(dt)
         return st
@@ -292,7 +400,9 @@ class Session:
     def write_fluent_meshing(self, folder):
         """Surface + journal so the same mesh can be made on a computer that has Fluent."""
         os.makedirs(folder, exist_ok=True)
-        fp = self.p.fluent
+        fp = copy.copy(self.p.fluent)
+        if self.fm_used:
+            fp.fm_layers = self.fm_used["prism_layers"]
         m = self._turned(self.surface)
         fio.write_fluent_surface(os.path.join(folder, "fluid_surface.msh"), m, bc=self.bc_map(),
                                  scale=self._scale(), log=self.log)

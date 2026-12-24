@@ -59,7 +59,7 @@ SHAPES = [
     dict(id="C09", name="Herringbone plates",
          idea="Plates parallel to z that wave sideways along the flow (sin(X+0.9cosZ)), tied together by "
               "bridges 1.1 sinY cos2Z: a smooth herringbone / chevron plate exchanger as a lattice, low "
-              "resistance along z and none across in x (sheet form only).",
+              "resistance along z and none across in x (as a network it is 5 pieces, held only by the tube wall).",
          f=lambda X, Y, Z: s(X + 0.9 * c(Z)) + 1.1 * s(Y) * c(2 * Z)),
     dict(id="C10", name="Perforated egg-crate baffles",
          idea="cosZ + 1.5 cosX cosY + 0.4 cos2X cos2Y: egg-crate baffles across the flow, each with a "

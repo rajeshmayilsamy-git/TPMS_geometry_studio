@@ -435,6 +435,36 @@ def get_region(sp):
     return Region(sp)
 
 
+def _region_values(p, n=400_000):
+    """Lattice field at random points inside the real lattice region (same points every time)."""
+    sync_anchor(p)
+    reg = get_region(p.shape)
+    inset = p.domain.gap if p.domain.mode == "fill" else 0.0
+    P = np.random.default_rng(3).random((n, 3)) * [2 * reg.hx, 2 * reg.hy, reg.L] - [reg.hx, reg.hy, 0]
+    P = P[reg.field(P[:, 0], P[:, 1], P[:, 2], inset=inset) < 0]
+    X, Y, Z, _ = tpms_cell_coords(p.tpms, P[:, 0], P[:, 1], P[:, 2])
+    f = tpms_eval(p.tpms.kind, X, Y, Z, grad=False)
+    return np.abs(f) if p.tpms.form == "sheet" else f
+
+
+def level_in_region(p, target):
+    """Level that gives this porosity in the real tube or duct. A whole cell (solve_level_for_porosity) can be
+    several points off, because the wall cuts the cells. Struts and STL regions still use the whole cell."""
+    t = p.tpms
+    if is_strut(t.kind) or p.shape.shape == "stl":
+        return solve_level_for_porosity(t.kind, t.form, target, fillet=t.fillet)
+    return float(np.quantile(_region_values(p), 1 - target if t.form == "sheet" else target))
+
+
+def porosity_in_region(p):
+    """Porosity of the real tube or duct for the project's level (the opposite of level_in_region)."""
+    t = p.tpms
+    if is_strut(t.kind) or p.shape.shape == "stl":
+        return porosity_of_level(t.kind, t.form, t.level, fillet=t.fillet)
+    v = _region_values(p)
+    return float(np.mean(v >= t.level if t.form == "sheet" else v <= t.level))
+
+
 def preview_lattice(p, target_points=160_000):
     """Fast coarse lattice surface for live preview (no cleaning, no smoothing).
     Returns (V, F, h) with outward normals; about 0.05 to 0.3 s."""

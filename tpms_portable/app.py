@@ -12,8 +12,8 @@ from pyvistaqt import QtInteractor
 
 from . import __version__
 from . import fluent_io as fio
-from .core import (Project, estimate_grid, get_region, pinch_warning, porosity_of_level, preview_lattice,
-                   solve_level_for_porosity)
+from .core import (Project, estimate_grid, get_region, pinch_warning, level_in_region, porosity_in_region,
+                   preview_lattice)
 from .session import MESH_TYPES, SURFACE_METHODS, Session, default_folder
 from .struts import is_strut
 from . import newshapes
@@ -95,7 +95,7 @@ def kind_combo():
         for k, s in newshapes.SHAPES.items():
             if s["id"][0] == fam:
                 only = "  (STL only)" if GEOMETRY_ONLY and newshapes.stl_only(k) else ""
-                c.addItem("   " + newshapes.label(k) + only, k)
+                c.addItem("   " + newshapes.label(k) + ("  (good flow)" if newshapes.good_flow(k) else "") + only, k)
                 c.setItemData(c.count() - 1, s["idea"], QtCore.Qt.ToolTipRole)
     return c
 
@@ -119,7 +119,8 @@ def new_shape_note(kind, form):
                "Test (tube 20 mm, cell 10 mm, 75 %): meshing failed.")
     if t.get("notes"):
         cad += " Note: " + "; ".join(t["notes"]) + "."
-    return f"{s['name']}: {s['idea']}<br>{cad}"
+    flow = newshapes.flow_note(kind, form)
+    return f"{s['name']}: {s['idea']}<br>{cad}" + (f"<br>{flow}" if flow else "")
 
 
 class Window(QtWidgets.QMainWindow):
@@ -394,13 +395,14 @@ class Window(QtWidgets.QMainWindow):
         t, sh, d = p.tpms, p.shape, p.domain
         t.kind, t.form = self.kind.currentData(), self.form.currentData()
         t.cell = [self.cell.value()] * 3
-        key = (t.kind, t.form, self.por.value())
-        if getattr(self, "_lev", (None,))[0] != key:
-            self._lev = (key, solve_level_for_porosity(t.kind, t.form, self.por.value() / 100, fillet=t.fillet))
-        t.level = t.level_end = self._lev[1]
         sh.shape = self.shape.currentData()
         sh.diameter, sh.inner_diameter = self.dia.value(), self.din.value()
         sh.width, sh.height, sh.length = self.w.value(), self.hgt.value(), self.len.value()
+        key = (t.kind, t.form, t.cell[0], self.por.value(), sh.shape, sh.diameter, sh.inner_diameter, sh.width, sh.height,
+               sh.length)
+        if getattr(self, "_lev", (None,))[0] != key:
+            self._lev = (key, level_in_region(p, self.por.value() / 100))
+        t.level = t.level_end = self._lev[1]
         d.inlet_ext, d.outlet_ext = self.up.value(), self.down.value()
         p.mesh.h = self.h.value()
         d.mode = "embedded" if sh.shape == "sphere" else "fill"
@@ -433,7 +435,7 @@ class Window(QtWidgets.QMainWindow):
                        (self.down, p.domain.outlet_ext), (self.h, p.mesh.h), (self.ssize, p.surface.size),
                        (self.vmax, p.volume.max_size), (self.layers, p.fluent.fm_layers),
                        (self.aspect, p.fluent.fm_first_aspect), (self.growth, p.fluent.fm_layer_growth),
-                       (self.por, 100 * porosity_of_level(t.kind, t.form, t.level, fillet=t.fillet))):
+                       (self.por, 100 * porosity_in_region(p))):
             wdg.setValue(v)
         self._loading = False
         self.s.p = p
@@ -678,6 +680,8 @@ class Window(QtWidgets.QMainWindow):
                     f"{SURFACE_METHODS[i['method']]}"]
         if s.vol is not None and s.vol_stats:
             out += ["Volume mesh   " + s.vol_stats["summary"]]
+            if s.vol_stats.get("note"):
+                out += ["              NOTE: " + s.vol_stats["note"]]
             if s.vol_stats.get("warning"):
                 out += ["              WARNING: " + s.vol_stats["warning"]]
         self.results.setPlainText("\n".join(out))

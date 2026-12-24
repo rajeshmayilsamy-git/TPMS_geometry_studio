@@ -33,6 +33,12 @@ try:
     TESTS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_tests.json")))
 except (OSError, ValueError):
     TESTS = {}
+# flow test of December 2026 (network, tube 20 mm, cell 10 mm, 75 %, water at 0.5 and 5 mm/s, laminar, Fluent): shapes that
+# beat both the gyroid and the diamond network by more than 10 % in permeability x (area per volume)^2.
+# Pressure drop at the two speeds and lattice area, gyroid network = 1.
+FLOW = dict(D10=(0.69, 0.84, 1.34), C05=(0.88, 0.76, 1.20), E04=(1.31, 1.23, 1.54), D09=(0.56, 0.64, 1.02),
+            E07=(0.90, 0.77, 1.16), E06=(1.54, 1.11, 1.61), C06=(0.57, 0.49, 0.88), D03=(1.18, 1.13, 1.25),
+            C09=(0.92, 0.93, 1.11))
 _H = 1e-4
 _fscale = {}
 
@@ -50,6 +56,22 @@ def stl_only(kind):
     """True when clean CAD worked in neither form in the tests."""
     t = [TESTS.get(f"{SHAPES[kind]['id']}_{f}") for f in ("sheet", "network")]
     return all(t) and not any(x["cad"] for x in t)
+
+
+def good_flow(kind):
+    """True for the shapes that did better than gyroid and diamond in the flow test (network form)."""
+    return SHAPES[kind]["id"] in FLOW
+
+
+def flow_note(kind, form):
+    """What the flow test showed, for the window, else ''."""
+    if not good_flow(kind):
+        return ""
+    if form != "network":
+        return "<b>Good flow</b> is for the network form. The sheet form was not flow tested."
+    a, b, s = FLOW[SHAPES[kind]["id"]]
+    return (f"<b>Good flow</b>: in the flow test (network, tube 20 mm, 75 %, slow water at 0.5 / 5 mm/s) it had {a:.2f} / {b:.2f} "
+            f"times the pressure drop and {s:.2f} times the area of gyroid. Mixing and heat transfer were not tested.")
 
 
 def evaluate(kind, X, Y, Z, grad=True):
